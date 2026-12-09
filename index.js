@@ -249,6 +249,16 @@ export default {
       return new Response(FORM_HTML, { headers: { "Content-Type": "text/html; charset=utf-8" } });
     }
 
+    // 微信域名归属验证文件（申请恢复访问用）
+    if (url.pathname === "/d58264a66ebac5ad96e659ac03221d94.txt") {
+      return new Response("25f26c0f4835fe37349536bdda5787046cb9fd14", {
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "no-store"
+        }
+      });
+    }
+
     // 提交表单
     if (url.pathname === "/api/submit" && request.method === "POST") {
       try {
